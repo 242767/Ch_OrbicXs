@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow">
+    <title>242767 — Dekabr Kapsulasi | 2027</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Estetik sarlavhalar) & Plus Jakarta Sans (Zamonaviy matn) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        midnight: '#060A16',
+                        obsidian: '#0B1124',
+                        gold: {
+                            light: '#FDE68A',
+                            DEFAULT: '#F5D076',
+                            dark: '#D4AF37',
+                            glow: 'rgba(245, 208, 118, 0.25)'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Asosiy fon va silliq skroll */
+        body {
+            background-color: #060A16;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(245, 208, 118, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(245, 208, 118, 0.07) 0%, transparent 50%);
+            color: #F8FAFC;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Frosted Glassmorphism (Muzlagan oyna effekti) */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:active {
+            transform: scale(0.96);
+        }
+
+        /* Bugungi kun kapsulasi uchun maxsus oltin nur */
+        .capsule-today {
+            background: linear-gradient(145deg, rgba(245, 208, 118, 0.16), rgba(15, 23, 42, 0.75));
+            border: 1px solid rgba(245, 208, 118, 0.65);
+            box-shadow: 0 0 25px rgba(245, 208, 118, 0.22), inset 0 0 15px rgba(245, 208, 118, 0.08);
+        }
+
+        /* Ochilgan kapsulalar */
+        .capsule-opened {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.09), rgba(15, 23, 42, 0.65));
+            border: 1px solid rgba(245, 208, 118, 0.3);
+        }
+
+        /* Qulflangan kapsulalar */
+        .capsule-locked {
+            background: rgba(10, 15, 30, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            opacity: 0.78;
+        }
+
+        /* 31-dekabr Final kapsulasi */
+        .capsule-finale {
+            background: linear-gradient(135deg, rgba(245, 208, 118, 0.2), rgba(212, 175, 55, 0.08), rgba(15, 23, 42, 0.85));
+            border: 1px solid rgba(245, 208, 118, 0.5);
+        }
+
+        /* EKG Yurak urishi chizig'i animatsiyasi */
+        .ecg-path {
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
+            animation: drawEcg 3.2s ease-in-out infinite;
+        }
+
+        @keyframes drawEcg {
+            0% { stroke-dashoffset: 260; opacity: 0.3; }
+            50% { stroke-dashoffset: 0; opacity: 1; }
+            85% { stroke-dashoffset: -260; opacity: 0.8; }
+            100% { stroke-dashoffset: -260; opacity: 0; }
+        }
+
+        /* Qulflangan kartani bosganda titrash animatsiyasi */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-5px) rotate(-1deg); }
+            40% { transform: translateX(5px) rotate(1deg); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+        .animate-shake {
+            animation: shake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Modal oyna silliq ochilishi */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Modal balandligi ekrandan oshib ketsa (kichik telefon, 31-dekabr kapsulasi) tugmalar
+           qirqilib qolmasin: modal foni skroll bo'ladi, qisqa kontent esa baribir markazda turadi */
+        #capsuleModal.modal-backdrop {
+            align-items: flex-start;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        #capsuleModal .modal-content { margin: auto; }
+        body.modal-open { overflow: hidden; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #060A16; }
+        ::-webkit-scrollbar-thumb { background: rgba(245, 208, 118, 0.3); border-radius: 10px; }
+    </style>
+
+    <!-- Vercel Web Analytics (faqat Vercel'da joylanganda ishlaydi).
+         DIQQAT: <unique-path> — Vercel hujjatidagi o'rinbosar. Uni loyihangizning haqiqiy yo'li bilan
+         almashtiring, aks holda skript 404 beradi va hech narsa hisoblanmaydi. -->
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/<unique-path>/script.js"></script>
+</head>
+<body class="min-h-screen relative selection:bg-gold/30 selection:text-gold-light">
+
+    <!-- Orqa fon qor yog'ishi va mushakbozlik uchun Canvas -->
+    <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Yuqori suzuvchi Musiqa tugmasi -->
+    <div class="fixed top-4 right-4 z-30">
+        <button id="musicToggleBtn" onclick="toggleMusic()" 
+            class="glass-card px-3.5 py-2 rounded-full flex items-center gap-2 text-xs font-medium text-slate-200 hover:border-gold/50 transition-all shadow-lg">
+            <span id="musicPulse" class="w-2 h-2 rounded-full bg-slate-500 transition-colors"></span>
+            <svg id="musicIcon" class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+            </svg>
+            <span id="musicLabel">Musiqa: O'chiq</span>
+        </button>
+    </div>
+
+    <!-- Asosiy Konteyner -->
+    <main class="relative z-10 max-w-md mx-auto px-4 pt-16 pb-12">
+        
+        <!-- Header: Tibbiy-Estetik Kirish -->
+        <header class="text-center mb-8 animate-float">
+            <!-- EKG yurak urishi va yulduzcha SVG -->
+            <div class="flex justify-center items-center mb-3">
+                <svg class="w-44 h-10" viewBox="0 0 200 40" fill="none">
+                    <path class="ecg-path" d="M5 22 H55 L65 10 L75 34 L85 6 L95 28 L103 22 H145" 
+                          stroke="#F5D076" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Qor uchquni / Yulduzcha -->
+                    <g transform="translate(158, 22)" stroke="#F5D076" stroke-width="1.5" stroke-linecap="round">
+                        <line x1="0" y1="-8" x2="0" y2="8"/>
+                        <line x1="-8" y1="0" x2="8" y2="0"/>
+                        <line x1="-5.5" y1="-5.5" x2="5.5" y2="5.5"/>
+                        <line x1="-5.5" y1="5.5" x2="5.5" y2="-5.5"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/25 text-gold text-[11px] tracking-widest uppercase font-semibold mb-3">
+                <span>Maxsus Qishki Retsept</span>
+                <span>•</span>
+                <span>2026–2027</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-white mb-2">
+                <span class="text-gold">242767</span>
+            </h1>
+            <p class="text-sm text-slate-300/90 max-w-xs mx-auto leading-relaxed font-light">
+                Yangi yilgacha har kun uchun bitta iliq kapsula. Har kuni faqat o‘z vaqtida ochiladi.
+            </p>
+
+            <!-- Jonli Sana va Holat Paneli -->
+            <div class="mt-5 glass-card rounded-2xl p-3.5 flex items-center justify-between text-left">
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400">Toshkent vaqti</p>
+                    <p id="tashkentDateDisplay" class="text-sm font-semibold text-white mt-0.5">Yuklanmoqda...</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400">Ochilgan kapsulalar</p>
+                    <p class="text-sm font-bold text-gold mt-0.5"><span id="openedCount">0</span> / 31</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Test rejimi indikatori (faqat yoqilganda ko'rinadi) -->
+        <div id="previewBanner" class="hidden mb-5 px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs flex items-center justify-between">
+            <span>🛠 <strong>Ko‘rib chiqish rejimi:</strong> Barcha 31 kun ochiq</span>
+            <button onclick="togglePreviewMode()" class="underline font-semibold ml-2">O‘chirish</button>
+        </div>
+
+        <!-- 31 Kunlik Kapsulalar Setkasi -->
+        <section id="capsulesGrid" class="grid grid-cols-3 gap-3">
+            <!-- JavaScript orqali 1 dan 31 gacha generatsiya qilinadi -->
+        </section>
+
+        <!-- Pastki qism (Footer & Maxfiy Test Tugmasi) -->
+        <footer class="mt-12 text-center space-y-3">
+            <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-gold/40 to-transparent mx-auto"></div>
+            <p class="text-xs text-slate-400 font-light">
+                Kelajakdagi eng mehribon shifokor uchun samimiy hurmat bilan.
+            </p>
+            <!-- Yaratuvchi uchun tekshirish tugmasi: faqat manzil oxiriga ?test qo'shilganda ko'rinadi -->
+            <div id="previewToggleWrap" class="hidden pt-2">
+                <button id="previewToggleBtn" onclick="togglePreviewMode()" 
+                    class="text-[11px] text-slate-500 hover:text-gold/80 transition-colors underline decoration-dotted underline-offset-4">
+                    Test rejimi: Barcha kunlarni ko‘rish
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Toast Xabarnoma (Qulflangan kun bosilganda chiqadi) -->
+    <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3 w-[90%] max-w-sm">
+        <div class="glass-card border-gold/40 px-4 py-3 rounded-2xl flex items-center gap-3 shadow-2xl">
+            <div class="w-8 h-8 rounded-full bg-gold/15 flex items-center justify-center shrink-0 text-gold">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+            </div>
+            <p id="toastMessage" class="text-xs text-slate-100 font-medium leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- Kapsula O'qish Modali -->
+    <div id="capsuleModal" class="modal-backdrop fixed inset-0 z-40 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-content glass-card border-gold/35 w-full max-w-sm rounded-3xl p-6 relative overflow-hidden">
+            <!-- Yuqori dekorativ nur -->
+            <div class="absolute -top-16 -right-16 w-36 h-36 bg-gold/15 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between mb-4">
+                <span id="modalBadge" class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-semibold">
+                    1-Dekabr • Kapsula №1
+                </span>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Tibbiy/Qishki Ikona -->
+            <div id="modalIconWrap" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold/20 to-gold/5 border border-gold/30 flex items-center justify-center text-gold mb-4">
+            </div>
+
+            <!-- Sarlavha va Asosiy Matn -->
+            <h2 id="modalTitle" class="font-serif text-2xl font-bold text-white mb-2.5 leading-tight"></h2>
+            <p id="modalBody" class="text-sm text-slate-200/95 leading-relaxed font-normal mb-5"></p>
+
+            <!-- Kunlik Tibbiy Tavsiya (Prescription Note) -->
+            <div id="modalPrescriptionBox" class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 mb-5">
+                <p class="text-[10px] uppercase tracking-widest text-gold font-semibold mb-1">Kunlik tavsiya:</p>
+                <p id="modalPrescription" class="text-xs text-slate-300 italic"></p>
+            </div>
+
+            <!-- 31-Dekabr Maxsus Interaktiv Qismi (Faqat 31-kunda ko'rinadi) -->
+            <div id="finaleInteractiveBlock" class="hidden space-y-3 pt-2 border-t border-gold/20">
+                <p class="text-sm font-medium text-gold-light text-center">
+                    Yangi yilda bir finjon qahva ustida samimiy suhbatlashishga nima deysiz?
+                </p>
+                <div class="grid grid-cols-1 gap-2.5 pt-1">
+                    <button onclick="handleFinaleChoice('coffee')" 
+                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold to-gold-dark text-midnight font-bold text-sm shadow-lg shadow-gold/20 hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                        <span>Ha, bajonidil</span>
+                        <span>☕</span>
+                    </button>
+                    <button onclick="handleFinaleChoice('thanks')" 
+                        class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-medium text-xs transition-all flex items-center justify-center gap-2">
+                        <span>Tabrik uchun katta rahmat</span>
+                        <span>✨</span>
+                    </button>
+                </div>
+                <!-- Tanlovdan keyingi javob xabari -->
+                <div id="finaleResponseArea" class="hidden p-3.5 rounded-2xl bg-gold/10 border border-gold/30 text-center space-y-2.5">
+                    <p id="finaleResponseText" class="text-xs text-white leading-relaxed"></p>
+                    <!-- Telegram tugmasi: faqat "Ha, bajonidil" bosilgach va username sozlangan bo'lsa ko'rinadi -->
+                    <div id="directTelegramWrap" class="hidden space-y-2">
+                        <a id="directTelegramLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-semibold hover:bg-sky-500/30 transition-all">
+                            <span>Telegramda yozish</span>
+                            <span>→</span>
+                        </a>
+                        <p class="text-[11px] text-slate-400 leading-snug">
+                            Tugma ochilmasa, Telegramda qidiring: <span id="directTelegramName" class="text-gold-light font-semibold"></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Oddiy kunlar uchun yopish tugmasi -->
+            <button id="modalCloseActionBtn" onclick="closeModal()" 
+                class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold tracking-wide transition-colors">
+                Kapsulani yopish
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * SOZLAMA: 31-dekabrdagi "Ha, bajonidil" tugmasi ochadigan Telegram profilingiz
+         * ============================================================================
+         * Bu yerga o'z Telegram username'ingizni yozing (@ bilan ham, @ siz ham bo'ladi).
+         * Bot ham, kuzatuv ham, avtomatik xabar ham yo'q: tugma faqat Telegramni ochadi va
+         * tayyor matnni yozib qo'yadi. Xabarni u O'ZI "Yuborish" tugmasi bilan jo'natadi
+         * (xohlasa matnni o'zgartiradi yoki umuman yubormaydi).
+         */
+        const YOUR_TELEGRAM_USERNAME = "";  // Masalan: "username"
+
+        // Tugma bosilganda Telegram'da yozib qo'yiladigan tayyor matn (u tahrirlashi mumkin)
+        const FINALE_DRAFT_MESSAGE = "Assalomu alaykum! Yangi yil kapsulalari uchun rahmat. Qahva taklifingizga roziman ☕";
+
+        // ============================================================================
+        // 31 KUNLIK MAXSUS MATNLAR (242767 — 19 yoshli bo'lajak shifokor uchun)
+        // ============================================================================
+        const CAPSULES_DATA = [
+            {
+                day: 1,
+                icon: "stethoscope",
+                title: "Qishning birinchi retsepti",
+                body: "Assalomu alaykum, 242767. Bugun dekabrning ilk kuni. Yangi yilgacha bo‘lgan 31 kun davomida har kuni siz uchun kichik bir iliqlik qoldirmoqchiman. Hali suhbatlashishga ulgurmadik, lekin niyatim va hurmatim doim samimiy.",
+                rx: "Har kuni bitta kapsula — ortiqcha shoshmasdan, tabassum bilan."
+            },
+            {
+                day: 2,
+                icon: "coffee",
+                title: "Tonggi energiya formulasi",
+                body: "Tibbiyot yo‘lini tanlagan insonning kun tartibi oson emasligini bilaman. Qalin kitoblar va konspektlar orasida o‘zingizni asrashni ham unutmang.",
+                rx: "1 finjon issiq qahva yoki ko‘k choy + 10 daqiqa sokin musiqa."
+            },
+            {
+                day: 3,
+                icon: "snowflake",
+                title: "Qishki sokinlik",
+                body: "Tashqarida havo sovib bormoqda, lekin insonning kayfiyati uning ichki olamiga bog‘liq. Bugungi kuningiz xuddi birinchi qor kabi musaffo va yengil o‘tsin.",
+                rx: "Issiq kiyining va o‘zingizga g‘amxo‘rlik qiling."
+            },
+            {
+                day: 4,
+                icon: "heart",
+                title: "Eng olijanob kasb egasiga",
+                body: "19 yoshda insonlar salomatligiga hissa qo‘shish yo‘lida o‘qish — katta jasorat va mas’uliyat. Kelajakda minglab insonlar sizning bilimingizdan shifo topishiga ishonaman.",
+                rx: "O‘zingizga bo‘lgan ishonch dozasini ikki baravar oshiring."
+            },
+            {
+                day: 5,
+                icon: "star",
+                title: "Kichik tanaffus huquqi",
+                body: "Har doim ham ideal bo‘lishga urinish shart emas. Ba’zan shunchaki to‘xtab, chuqur nafas olish va bajargan ishlaringizdan faxrlanishning o‘zi kifoya.",
+                rx: "Bugun kechqurun darslardan 30 daqiqa erta dam oling."
+            },
+            {
+                day: 6,
+                icon: "sparkles",
+                title: "Maftunkorlik siri",
+                body: "Haqiqiy go‘zallik — bu aql, kamtarlik va samimiyatning uyg‘unligi. Sizda bularning barchasi tabiiy ravishda mujassam ekanligi kishini hayratga soladi.",
+                rx: "Bugun ko‘zguga qarab o‘zingizga samimiy tabassum hadya eting."
+            },
+            {
+                day: 7,
+                icon: "coffee",
+                title: "Hafta yakuni terapiyasi",
+                body: "Birinchi dekabr haftasi ham o‘z nihoyasiga yetmoqda. O‘tgan kunlardagi barcha charchoqlarni ortda qoldirib, yangi haftaga yengil ruh bilan o‘ting.",
+                rx: "Sevimli shirinlik va iliq suhbatlar kechasi."
+            },
+            {
+                day: 8,
+                icon: "star",
+                title: "Bayramona kayfiyat",
+                body: "8-dekabr muborak! Dam olish kunidan unumli foydalaning. Ba’zan eng yaxshi dori — bu shunchaki hech narsani o‘ylamay miriqib dam olishdir.",
+                rx: "Toza havoda 20 daqiqalik kechki sayr."
+            },
+            {
+                day: 9,
+                icon: "stethoscope",
+                title: "Anatomiya va Sabr",
+                body: "Lotincha atamalar va murakkab mavzular ba’zan charchatishi mumkin. Lekin har bir o‘rganilgan sahifa sizni orzuingizdagi shifokorga bir qadam yaqinlashtiradi.",
+                rx: "Har 45 daqiqa o‘qishdan so‘ng 5 daqiqa ko‘zlarga dam bering."
+            },
+            {
+                day: 10,
+                icon: "snowflake",
+                title: "Dekabrning o‘ninchisi",
+                body: "Yangi yilga atigi uch hafta qoldi. Shahar chiroqlari yanada yorqinroq porlay boshladi. Sizning ham hayotingizda yorug‘ va quvonchli lahzalar ko‘p bo‘lsin.",
+                rx: "Yaxshi kayfiyatni hech qanday tashvishga almashtirmang."
+            },
+            {
+                day: 11,
+                icon: "heart",
+                title: "Yurak ritmi",
+                body: "Tibbiyotda yurakning bir maromda urishi — salomatlik belgisi. Hayotda esa xotirjamlik — baxtning eng asosiy ko‘rsatkichi. Qalbingiz doim xotirjam bo‘lsin.",
+                rx: "Sokinlik va ichki muvozanatni saqlang."
+            },
+            {
+                day: 12,
+                icon: "sparkles",
+                title: "Kutilmagan iliqlik",
+                body: "Ba’zan bir og‘iz samimiy so‘z yoki kichik e’tibor butun kunning rangini o‘zgartirib yuboradi. Ushbu kapsula bugungi kuningizga ozgina nur qo‘shishini istadim.",
+                rx: "O‘zingizni qadrlang, siz alohida e’tiborga loyiqsiz."
+            },
+            {
+                day: 13,
+                icon: "coffee",
+                title: "Qishki kecha estetikasi",
+                body: "Deraza ortida sovuq shamol, xonada esa issiq chiroq nuri va qiziqarli kitob. Qishning eng yoqimli tomoni ham shunda.",
+                rx: "Bir finjon issiq shokolad yoki limonli choy."
+            },
+            {
+                day: 14,
+                icon: "star",
+                title: "Ikkinchi hafta sarhisobi",
+                body: "Yana bir hafta ortda qoldi. O‘zingizga bo‘lgan talabchanligingiz va intilishingiz tahsinga loyiq. Bugun faqat yoqimli narsalar haqida o‘ylang.",
+                rx: "Yaxshi uyqu — eng kuchli vitamin."
+            },
+            {
+                day: 15,
+                icon: "snowflake",
+                title: "Dekabr ekvatori",
+                body: "Oyning teng yarmiga yetib keldik! 15 ta kapsula ochildi, oldinda esa eng sehrli 16 kun turibdi. Har bir kun o‘ziga xos go‘zal o‘tsin.",
+                rx: "Yangi yil uchun eng ezgu niyatlaringizni dilga tugib qo‘ying."
+            },
+            {
+                day: 16,
+                icon: "stethoscope",
+                title: "Bo‘lajak doktor uchun",
+                body: "Shifokorning eng birinchi quroli — uning shirin so‘zi va mehribon nigohi deyishadi. Sizda bu fazilatlar allaqachon borligi sezilib turadi.",
+                rx: "Atrofdagilarga mehr ulashishdan charchamang."
+            },
+            {
+                day: 17,
+                icon: "sparkles",
+                title: "Sabr va Jiddiylik",
+                body: "Ba’zi narsalar shoshilishni yoqtirmaydi — xuddi qishning ohista qor yog‘ishi yoki samimiy munosabatlarning poydevori kabi. Vaqt hammasini eng go‘zal tarzda ko‘rsatadi.",
+                rx: "Shoshilmasdan, har bir lahzadan zavqlaning."
+            },
+            {
+                day: 18,
+                icon: "coffee",
+                title: "Sessiya oldi quvvati",
+                body: "Agar oldinda sinovlar va imtihonlar turgan bo‘lsa, hech ikkilanmang: sizning zehningiz va mehnatsevarligingiz barcha sinovlardan a’lo darajada o‘tishga yetadi.",
+                rx: "Chuqur nafas oling, siz buni uddalaysiz!"
+            },
+            {
+                day: 19,
+                icon: "heart",
+                title: "19 yosh bahori",
+                body: "19 yosh — inson hayotidagi eng beg‘ubor, orzularga boy va yorqin davr. Ushbu yoshingizning har bir kuni xotirangizda eng chiroyli sahifa bo‘lib qolsin.",
+                rx: "Orzu qilishdan aslo to‘xtamang."
+            },
+            {
+                day: 20,
+                icon: "snowflake",
+                title: "Yangi yil nafasi",
+                body: "20-dekabr! Endi har qadamda bayram nafasi sezilmoqda. Ko‘chalardagi archalar va chiroqlar kayfiyatingizni yanada ko‘tarsin.",
+                rx: "Bugun o‘zingizga kichik bir sovg‘a oling."
+            },
+            {
+                day: 21,
+                icon: "star",
+                title: "Eng uzun qish kechasi",
+                body: "Bugun yilning eng uzun tuni. Ertadan boshlab kunlar sekin-asta uzaya boradi. Hayotingizda ham yorug‘ kunlar doimo tunlardan uzun bo‘lsin.",
+                rx: "Issiq adyol va sevimli film kechasi."
+            },
+            {
+                day: 22,
+                icon: "sparkles",
+                title: "Sokin e’tirof",
+                body: "Inson ba’zan ko‘p gapirmasdan ham kimningdir kunini yoritishni istaydi. Bu 31 kunlik taqvim — mening sizga bo‘lgan hurmatimning kichik bir ifodasi.",
+                rx: "Tabassumingiz hech qachon so‘nmasin."
+            },
+            {
+                day: 23,
+                icon: "stethoscope",
+                title: "Kelajak muvaffaqiyatlari",
+                body: "Bir necha yildan so‘ng oq xalatda o‘z kasbining eng yetuk mutaxassisi bo‘lganingizda, talabalikning mana shu qishki kunlarini shirin xotira bilan eslaysiz.",
+                rx: "Bugungi mehnatingiz — ertangi g‘alabangiz."
+            },
+            {
+                day: 24,
+                icon: "coffee",
+                title: "Yakuniy haftaga kirish",
+                body: "Yil tugashiga roppa-rosa bir hafta qoldi. Barcha ishlaringizni xotirjam yakunlab, bayramga yengil qalb bilan tayyorlaning.",
+                rx: "Darchin (koritsa) qo‘shilgan issiq qahva yoki choy."
+            },
+            {
+                day: 25,
+                icon: "snowflake",
+                title: "Qish sehriga ishonch",
+                body: "Kattalar ham ba’zan mo‘jizalarga ishonishi kerak. Chunki eng chiroyli mo‘jizalar ularni chin dildan kutgan insonlar hayotida sodir bo‘ladi.",
+                rx: "Bugun biror yaxshi yangilik kuting."
+            },
+            {
+                day: 26,
+                icon: "heart",
+                title: "Samimiyat qadri",
+                body: "Dunyoda hamma narsani topish mumkin, lekin samimiy qalb va toza niyatni topish qiyin. Sizning tabiatingizdagi mana shu poklik doim saqlanib qolsin.",
+                rx: "O‘zligingizcha qoling, bu eng katta yutug‘ingiz."
+            },
+            {
+                day: 27,
+                icon: "star",
+                title: "To‘rt kun qoldi",
+                body: "2026-yilning so‘nggi sahifalari varaqalanmoqda. Ushbu yil sizga bergan barcha saboqlar va quvonchlar uchun shukrona aytadigan kunlar.",
+                rx: "Yilning eng yaxshi 3 ta xotirasini esga oling."
+            },
+            {
+                day: 28,
+                icon: "sparkles",
+                title: "Bayram ostonasida",
+                body: "Atigi uch kun qoldi! Barcha charchoqlar va tashvishlarni eski yilda qoldirish vaqti keldi. Siz eng yaxshi tilaklarga munosib insonsiz.",
+                rx: "Kayfiyatni bayram to‘lqiniga sozlang."
+            },
+            {
+                day: 29,
+                icon: "coffee",
+                title: "So‘nggi tayyorgarliklar",
+                body: "Yangi yil oldi shoshqaloqligi ham o‘zgacha zavqli. Lekin siz shoshilmang — hamma narsaga o‘z vaqtida va chiroyli ulgurasiz.",
+                rx: "O‘zingizga 15 daqiqa mutlaq tinchlik bering."
+            },
+            {
+                day: 30,
+                icon: "snowflake",
+                title: "Ertaga — Yangi sahifa",
+                body: "30-dekabr. 31 kunlik sayohatimizning so‘nggi bekatiga bir qadam qoldi. Ertaga sizni asosiy bayram kapsulasi kutmoqda.",
+                rx: "Ertaga soat 00:00 dan keyin 31-kapsulani ochishni unutmang."
+            },
+            {
+                day: 31,
+                icon: "gift",
+                title: "Yangi 2027-Yilingiz Muborak!",
+                body: "Mana, 31-dekabr ham keldi. Kelajakda minglab insonlar qalbiga shifo ulashadigan eng maftunkor va aqlli insonga Yangi yilda cheksiz baxt, sog‘lik va ulkan zafarlar tilayman. Hali jonli suhbatlashishga ulgurmadik, lekin mening hurmatim va jiddiy niyatim o‘zgarmas. 2027-yil hayotingizdagi eng yorqin yil bo‘lsin!",
+                rx: "2027-yilning ilk muvaffaqiyati va baxtli lahzalari uchun!"
+            }
+        ];
+
+        // ============================================================================
+        // HOLAT (STATE) VA VAQT BOSHQARUVI
+        // ============================================================================
+        let currentTashkentDate = null; // Date obyekti (Toshkent vaqti)
+        let isPreviewMode = false;
+        const OPENED_KEY = 'capsule_242767_opened';
+
+        // localStorage ba'zi brauzerlarda (maxfiy rejim, ilova ichidagi brauzerlar) ishlamasligi mumkin.
+        // Shunda sahifa qulab tushmasligi uchun barcha o'qish/yozishlar try/catch ichida.
+        function loadOpenedDays() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(OPENED_KEY) || '[]');
+                return Array.isArray(saved) ? saved.filter(n => Number.isInteger(n) && n >= 1 && n <= 31) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveOpenedDays() {
+            try { localStorage.setItem(OPENED_KEY, JSON.stringify(openedDays)); } catch (e) { /* e'tibor bermaymiz */ }
+        }
+
+        let openedDays = loadOpenedDays();
+        let activeModalDay = null;
+
+        // SVG Ikonkalar kutubxonasi
+        const ICONS = {
+            stethoscope: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4.5 3.75v4.5a4.5 4.5 0 009 0v-4.5M9 12.75v3a4.5 4.5 0 009 0v-2.25m0 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>`,
+            coffee: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-6v2m4-2v2m4-2v2"/></svg>`,
+            snowflake: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 2v20m10-10H2m17.07-7.07L4.93 19.07m14.14 0L4.93 4.93"/></svg>`,
+            heart: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`,
+            star: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>`,
+            sparkles: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>`,
+            gift: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>`,
+            lock: `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`,
+            check: `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`
+        };
+
+        // Toshkent vaqtini serverdan olish (telefon soatini o'zgartirishdan himoya)
+        async function syncTashkentTime() {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 3500);
+                const res = await fetch('https://worldtimeapi.org/api/timezone/Asia/Tashkent', { signal: controller.signal });
+                clearTimeout(timeoutId);
+                if (res.ok) {
+                    const data = await res.json();
+                    // data.datetime formati: "2026-12-01T10:15:30.123456+05:00"
+                    const datePart = data.datetime.split('T')[0];
+                    const [y, m, d] = datePart.split('-').map(Number);
+                    currentTashkentDate = { year: y, month: m, day: d };
+                } else {
+                    throw new Error("API status");
+                }
+            } catch (e) {
+                // Zaxira usul: Intl.DateTimeFormat orqali Asia/Tashkent vaqti
+                const now = new Date();
+                const parts = new Intl.DateTimeFormat('en-CA', {
+                    timeZone: 'Asia/Tashkent',
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                }).format(now).split('-').map(Number);
+                currentTashkentDate = { year: parts[0], month: parts[1], day: parts[2] };
+            }
+
+            updateDateHeader();
+            renderCapsules();
+        }
+
+        // Sana sarlavhasini yangilash
+        function updateDateHeader() {
+            const monthsUz = ["", "Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
+            const el = document.getElementById('tashkentDateDisplay');
+            if (currentTashkentDate) {
+                el.textContent = `${currentTashkentDate.day}-${monthsUz[currentTashkentDate.month]}, ${currentTashkentDate.year}`;
+            }
+            document.getElementById('openedCount').textContent = openedDays.length;
+        }
+
+        // Kunning ochiq yoki qulflanganligini tekshirish
+        function getDayStatus(dayNum) {
+            if (isPreviewMode) {
+                return openedDays.includes(dayNum) ? 'opened' : (dayNum === 31 ? 'today' : 'available');
+            }
+
+            if (!currentTashkentDate) return 'locked';
+            const { year, month, day } = currentTashkentDate;
+
+            // Agar 2027-yil va undan keyin bo'lsa — hamma kunlar ochiq
+            if (year > 2026) {
+                return openedDays.includes(dayNum) ? 'opened' : 'available';
+            }
+            // Agar 2026-yil dekabrdan oldin bo'lsa (masalan noyabr) — barchasi qulflangan
+            if (year < 2026 || month < 12) {
+                return 'locked';
+            }
+            // 2026-yil Dekabr oyi ichida:
+            if (dayNum < day) {
+                return openedDays.includes(dayNum) ? 'opened' : 'available';
+            } else if (dayNum === day) {
+                return openedDays.includes(dayNum) ? 'opened' : 'today';
+            } else {
+                return 'locked';
+            }
+        }
+
+        // 31 ta Kapsula kartochkalarini ekranga chizish
+        function renderCapsules() {
+            const grid = document.getElementById('capsulesGrid');
+            grid.innerHTML = '';
+
+            CAPSULES_DATA.forEach(item => {
+                const status = getDayStatus(item.day);
+                const isFinale = item.day === 31;
+                
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.id = `capsule-card-${item.day}`;
+                
+                // 31-dekabr kartasi kengroq (3 ustunni egallaydi)
+                let baseClasses = `glass-card relative rounded-2xl p-3.5 flex flex-col justify-between text-left transition-all duration-300 ${isFinale ? 'col-span-3 flex-row items-center py-4 px-5 capsule-finale' : 'aspect-square'}`;
+
+                if (status === 'today') {
+                    baseClasses += ' capsule-today';
+                } else if (status === 'opened') {
+                    baseClasses += ' capsule-opened';
+                } else if (status === 'locked') {
+                    baseClasses += ' capsule-locked';
+                }
+
+                card.className = baseClasses;
+                card.onclick = () => handleCardClick(item, status);
+
+                if (isFinale) {
+                    // 31-dekabr maxsus dizayni
+                    card.innerHTML = `
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-2xl bg-gold/20 border border-gold/40 flex items-center justify-center text-gold shrink-0">
+                                ${status === 'locked' ? ICONS.lock : ICONS.gift}
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-gold">31-Dekabr • Final</span>
+                                    ${status === 'today' ? '<span class="px-2 py-0.5 text-[10px] bg-gold text-midnight font-bold rounded-full">Bugun</span>' : ''}
+                                </div>
+                                <p class="font-serif text-xl font-bold text-white mt-0.5">Yangi 2027-Yil Kapsulasi</p>
+                            </div>
+                        </div>
+                        <div class="text-gold">
+                            ${status === 'locked' ? '<span class="text-[11px] text-slate-400">31-dekabrda</span>' : '→'}
+                        </div>
+                    `;
+                } else {
+                    // 1–30 dekabr kartalari
+                    let statusBadge = '';
+                    let iconHtml = '';
+
+                    if (status === 'locked') {
+                        iconHtml = `<span class="text-slate-500">${ICONS.lock}</span>`;
+                        statusBadge = `<span class="text-[10px] text-slate-500 font-medium">Yopiq</span>`;
+                    } else if (status === 'today') {
+                        iconHtml = `<span class="text-gold animate-pulse">${ICONS[item.icon]}</span>`;
+                        statusBadge = `<span class="px-1.5 py-0.5 rounded-md bg-gold text-midnight text-[9px] font-bold uppercase">Bugun</span>`;
+                    } else if (status === 'opened') {
+                        iconHtml = `<span class="text-gold/90">${ICONS[item.icon]}</span>`;
+                        statusBadge = `<span class="w-4 h-4 rounded-full bg-gold/20 text-gold flex items-center justify-center">${ICONS.check}</span>`;
+                    } else {
+                        // O'tgan kun, lekin hali ochilmagan
+                        iconHtml = `<span class="text-gold">${ICONS[item.icon]}</span>`;
+                        statusBadge = `<span class="text-[10px] text-gold-light font-medium">Ochiq</span>`;
+                    }
+
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between w-full">
+                            <span class="font-serif text-xl font-bold ${status === 'locked' ? 'text-slate-400' : 'text-white'}">${item.day}</span>
+                            ${statusBadge}
+                        </div>
+                        <div class="my-auto pt-1">
+                            ${iconHtml}
+                        </div>
+                        <div class="w-full">
+                            <p class="text-[10px] uppercase tracking-wider ${status === 'locked' ? 'text-slate-500' : 'text-slate-300'} font-medium truncate">
+                                Kapsula №${item.day}
+                            </p>
+                        </div>
+                    `;
+                }
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Kartochka bosilganda ishlaydigan mantiq
+        function handleCardClick(item, status) {
+            if (status === 'locked') {
+                const cardEl = document.getElementById(`capsule-card-${item.day}`);
+                cardEl.classList.remove('animate-shake');
+                void cardEl.offsetWidth; // Reflow
+                cardEl.classList.add('animate-shake');
+
+                showToast(`Bu kapsula ${item.day}-dekabr kuni soat 00:00 da ochiladi ✨`);
+                return;
+            }
+
+            // Kapsulani ochish
+            openCapsuleModal(item);
+        }
+
+        // Modalni ochish va ma'lumotlarni to'ldirish
+        function openCapsuleModal(item) {
+            activeModalDay = item.day;
+            const modal = document.getElementById('capsuleModal');
+            
+            document.getElementById('modalBadge').textContent = `${item.day}-Dekabr • Kapsula №${item.day}`;
+            document.getElementById('modalIconWrap').innerHTML = ICONS[item.icon];
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalBody').textContent = item.body;
+            document.getElementById('modalPrescription').textContent = item.rx;
+
+            // 31-dekabr uchun maxsus interaktiv tugmalarni ko'rsatish
+            const finaleBlock = document.getElementById('finaleInteractiveBlock');
+            const closeActionBtn = document.getElementById('modalCloseActionBtn');
+            const responseArea = document.getElementById('finaleResponseArea');
+
+            if (item.day === 31) {
+                finaleBlock.classList.remove('hidden');
+                closeActionBtn.classList.add('hidden');
+                responseArea.classList.add('hidden');
+                launchConfetti();
+            } else {
+                finaleBlock.classList.add('hidden');
+                closeActionBtn.classList.remove('hidden');
+            }
+
+            modal.classList.add('active');
+            modal.scrollTop = 0;
+            document.body.classList.add('modal-open');
+
+            // Ochilgan kunni saqlash (Test rejimida bo'lmasa)
+            if (!isPreviewMode && !openedDays.includes(item.day)) {
+                openedDays.push(item.day);
+                saveOpenedDays();
+                updateDateHeader();
+                renderCapsules();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('capsuleModal').classList.remove('active');
+            document.body.classList.remove('modal-open');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target.id === 'capsuleModal') {
+                closeModal();
+            }
+        }
+
+        // Telegram profilini tayyorlaydi: username'ni tozalaydi va tayyor matnli t.me havolasini yasaydi.
+        // Username bo'sh yoki noto'g'ri bo'lsa — null qaytaradi.
+        function getTelegramProfile() {
+            const name = String(YOUR_TELEGRAM_USERNAME || '')
+                .trim()
+                .replace(/^(?:https?:\/\/)?(?:www\.)?t\.me\//i, '')
+                .replace(/^@/, '')
+                .split(/[\/?#]/)[0];
+            // Telegram username: 5–32 belgi, lotin harflari, raqamlar va pastki chiziq
+            if (!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(name)) return null;
+            return {
+                name,
+                url: `https://t.me/${name}?text=${encodeURIComponent(FINALE_DRAFT_MESSAGE)}`
+            };
+        }
+
+        // 31-Dekabr Final tugmalari bosilganda
+        function handleFinaleChoice(choice) {
+            const responseArea = document.getElementById('finaleResponseArea');
+            const responseText = document.getElementById('finaleResponseText');
+            const tgWrap = document.getElementById('directTelegramWrap');
+            const tgLink = document.getElementById('directTelegramLink');
+            const tgName = document.getElementById('directTelegramName');
+
+            responseArea.classList.remove('hidden');
+            launchConfetti();
+            // Javob bloki va Telegram tugmasi kichik ekranda pastda qolib ketmasligi uchun shu joyga skroll qilamiz
+            setTimeout(() => responseArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+
+            if (choice === 'coffee') {
+                const profile = getTelegramProfile();
+                if (profile) {
+                    responseText.textContent = "Rahmat! Pastdagi tugma Telegramni ochadi va xabarni tayyorlab qo‘yadi. Xohlasangiz o‘zgartirasiz, keyin o‘zingiz yuborasiz ☕";
+                    tgLink.href = profile.url;
+                    tgName.textContent = '@' + profile.name;
+                    tgWrap.classList.remove('hidden');
+                } else {
+                    // Username sozlanmagan: dasturchiga ogohlantirish, ko'ruvchiga esa betaraf javob
+                    console.warn('YOUR_TELEGRAM_USERNAME to‘ldirilmagan yoki noto‘g‘ri — Telegram tugmasi ko‘rsatilmaydi.');
+                    responseText.textContent = "Rahmat! ☕";
+                    tgWrap.classList.add('hidden');
+                }
+            } else {
+                responseText.textContent = "Samimiy e’tiboringiz uchun tashakkur! Yangi yil sizga faqat baxt va omad olib kelsin ✨";
+                tgWrap.classList.add('hidden');
+            }
+        }
+
+        // Toast xabarnoma ko'rsatish
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-3');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-3');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // Yaratuvchi uchun Test rejimini yoqish/o'chirish
+        function togglePreviewMode() {
+            isPreviewMode = !isPreviewMode;
+            const banner = document.getElementById('previewBanner');
+            const btn = document.getElementById('previewToggleBtn');
+            
+            if (isPreviewMode) {
+                banner.classList.remove('hidden');
+                btn.textContent = "Test rejimini o'chirish";
+                showToast("Test rejimi yoqildi: barcha 31 kunni ochib ko'rishingiz mumkin");
+            } else {
+                banner.classList.add('hidden');
+                btn.textContent = "Test rejimi: Barcha kunlarni ko‘rish";
+            }
+            renderCapsules();
+        }
+
+        // ============================================================================
+        // WEB AUDIO API: MAYIN QISHKI MUSIQA QUTISI (Tashqi faylsiz ishlaydi)
+        // ============================================================================
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicInterval = null;
+
+        // "Carol of the Bells" / Qishki musiqa qutisi notalari (Hz)
+        const MELODY_NOTES = [
+            659.25, 587.33, 659.25, 523.25, // E5 D5 E5 C5
+            659.25, 587.33, 659.25, 523.25, // E5 D5 E5 C5
+            783.99, 698.46, 783.99, 659.25, // G5 F5 G5 E5
+            587.33, 523.25, 493.88, 523.25  // D5 C5 B4 C5
+        ];
+        let noteIndex = 0;
+
+        function playMusicBoxNote(freq) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            // Yumshoq qo'ng'iroqcha (music box) zarbasi
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.06, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 1.15);
+        }
+
+        function toggleMusic() {
+            const label = document.getElementById('musicLabel');
+            const pulse = document.getElementById('musicPulse');
+
+            if (!isMusicPlaying) {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                isMusicPlaying = true;
+                label.textContent = "Musiqa: Yoniq";
+                pulse.classList.remove('bg-slate-500');
+                pulse.classList.add('bg-gold', 'animate-ping');
+
+                playMusicBoxNote(MELODY_NOTES[noteIndex]);
+                noteIndex = (noteIndex + 1) % MELODY_NOTES.length;
+
+                musicInterval = setInterval(() => {
+                    if (!isMusicPlaying) return;
+                    playMusicBoxNote(MELODY_NOTES[noteIndex]);
+                    noteIndex = (noteIndex + 1) % MELODY_NOTES.length;
+                }, 520);
+            } else {
+                isMusicPlaying = false;
+                clearInterval(musicInterval);
+                label.textContent = "Musiqa: O'chiq";
+                pulse.classList.remove('bg-gold', 'animate-ping');
+                pulse.classList.add('bg-slate-500');
+            }
+        }
+
+        // ============================================================================
+        // CANVAS ANIMATSIYALAR: MAYIN QOR YOG'ISHI VA BAYRAM MUSHAKBOZLIGI
+        // ============================================================================
+        const snowCanvas = document.getElementById('snowCanvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        let snowflakes = [];
+
+        function resizeSnowCanvas() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+
+        function initSnow() {
+            resizeSnowCanvas();
+            const count = Math.min(65, Math.floor(window.innerWidth / 6));
+            snowflakes = Array.from({ length: count }, () => ({
+                x: Math.random() * snowCanvas.width,
+                y: Math.random() * snowCanvas.height,
+                r: Math.random() * 2.2 + 0.6,
+                speedY: Math.random() * 0.65 + 0.25,
+                speedX: (Math.random() - 0.5) * 0.35,
+                opacity: Math.random() * 0.55 + 0.15,
+                isGold: Math.random() > 0.85 // Ba'zi uchqunlar oltin rangda
+            }));
+        }
+
+        function animateSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            snowflakes.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+
+                if (p.y > snowCanvas.height) {
+                    p.y = -5;
+                    p.x = Math.random() * snowCanvas.width;
+                }
+                if (p.x > snowCanvas.width) p.x = 0;
+                if (p.x < 0) p.x = snowCanvas.width;
+
+                snowCtx.beginPath();
+                snowCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = p.isGold 
+                    ? `rgba(245, 208, 118, ${p.opacity})` 
+                    : `rgba(255, 255, 255, ${p.opacity})`;
+                snowCtx.fill();
+            });
+            requestAnimationFrame(animateSnow);
+        }
+
+        // 31-dekabr uchun oltin mushakbozlik (Confetti)
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+
+        function launchConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            const colors = ['#F5D076', '#FDE68A', '#D4AF37', '#FFFFFF', '#38BDF8'];
+
+            for (let i = 0; i < 90; i++) {
+                confettiParticles.push({
+                    x: confettiCanvas.width / 2,
+                    y: confettiCanvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: (Math.random() - 0.7) * 14,
+                    size: Math.random() * 5 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    gravity: 0.25
+                });
+            }
+            if (confettiParticles.length <= 90) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            if (confettiParticles.length === 0) {
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                return;
+            }
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles.forEach((p, idx) => {
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= 0.014;
+
+                confettiCtx.globalAlpha = Math.max(0, p.alpha);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+
+                if (p.alpha <= 0) confettiParticles.splice(idx, 1);
+            });
+            confettiCtx.globalAlpha = 1;
+            requestAnimationFrame(animateConfetti);
+        }
+
+        window.addEventListener('resize', resizeSnowCanvas);
+
+        // Ilovani ishga tushirish
+        window.onload = function() {
+            // Yaratuvchi uchun: manzil oxiriga ?test qo'shsangiz, tekshirish tugmasi ko'rinadi
+            try {
+                if (new URLSearchParams(location.search).has('test')) {
+                    document.getElementById('previewToggleWrap').classList.remove('hidden');
+                }
+            } catch (e) { /* e'tibor bermaymiz */ }
+            initSnow();
+            animateSnow();
+            syncTashkentTime();
+        };
+    </script>
+</body>
+</html>
