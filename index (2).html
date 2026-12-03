@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141d36">
+<meta property="og:title" content="Senga xat bor">
+<meta property="og:description" content="Muhrni bosib och">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23a02d3f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f4cfc6' stroke-width='1.5'/%3E%3C/svg%3E">
+<style>html{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:#0b1020}[hidden]{display:none!important}</style>
+<title>Senga xat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&family=Marck+Script&display=swap">
+<style>
+/* Tartib: qishki tun ichida bitta muhrlangan konvert. Muhr yoriladi, qopqoq ochiladi, xat chiqadi.
+   Ataylab bitta (tungi) ko'rinish. */
+:root{
+  color-scheme: dark;
+  --tun: #141d36;
+  --tun-yorug: #24335e;
+  --tun-past: #0b1020;
+  --qogoz: #e9dabc;
+  --qogoz-och: #f0e4ca;
+  --qogoz-soya: #d6c29b;
+  --xat-qogoz: #f8f2e4;
+  --siyoh: #28304b;
+  --siyoh-och: #6a6d82;
+  --anor: #a02d3f;
+  --anor-och: #c64d5c;
+  --anor-tosh: #6f1c2b;
+  --nur: #ffc878;
+  --tun-matn: #b7c2e6;
+  --qol: "Marck Script", "Segoe Script", "Bradley Hand", cursive;
+  --matn: "Literata", Georgia, "Times New Roman", serif;
+  --gul: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23f4cfc6' stroke-width='1.7' stroke-linecap='round' stroke-opacity='.9'%3E%3Cpath d='M32 32V17M32 23l-4-4M32 23l4-4'/%3E%3Cpath transform='rotate(60 32 32)' d='M32 32V17M32 23l-4-4M32 23l4-4'/%3E%3Cpath transform='rotate(120 32 32)' d='M32 32V17M32 23l-4-4M32 23l4-4'/%3E%3Cpath transform='rotate(180 32 32)' d='M32 32V17M32 23l-4-4M32 23l4-4'/%3E%3Cpath transform='rotate(240 32 32)' d='M32 32V17M32 23l-4-4M32 23l4-4'/%3E%3Cpath transform='rotate(300 32 32)' d='M32 32V17M32 23l-4-4M32 23l4-4'/%3E%3C/svg%3E");
+}
+*, *::before, *::after{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  overflow: hidden;
+  color: var(--tun-matn);
+  font-family: var(--matn);
+  background: radial-gradient(120% 85% at 50% 42%, var(--tun-yorug) 0%, var(--tun) 48%, var(--tun-past) 100%);
+}
+#qor{ position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sahna{
+  position: relative;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-block: 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* --- yopiq konvert --- */
+.muqova{
+  margin: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+  transition: opacity .45s ease, transform .45s ease;
+}
+.muqova.ketmoqda{ opacity: 0; transform: translateY(18px); }
+.orin{ position: relative; width: min(340px, 100%); }
+.shula{
+  position: absolute;
+  inset: -55% -22%;
+  background: radial-gradient(closest-side, rgba(255,200,120,.42), rgba(255,200,120,.12) 55%, transparent);
+  opacity: .4;
+  transition: opacity 1.1s ease;
+  pointer-events: none;
+}
+.muqova.yonmoqda .shula{ opacity: 1; }
+.konvert{
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  cursor: pointer;
+  filter: drop-shadow(0 22px 26px rgba(2,5,16,.55));
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .35s ease;
+}
+.konvert:disabled{ cursor: default; }
+@media (hover: hover){ .konvert:not(:disabled):hover{ transform: translateY(-4px); } }
+.konvert:focus-visible{ outline: 2px solid var(--nur); outline-offset: 12px; border-radius: 8px; }
+.konvert > span{ position: absolute; display: block; }
+.orqa{
+  inset: 0;
+  z-index: 0;
+  border-radius: 6px;
+  background-color: var(--anor-tosh);
+  background-image: var(--atlas, none);
+  background-size: 54px 84px;
+}
+.varaq{
+  z-index: 2;
+  left: 5%; right: 5%; top: 6%; height: 88%;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 13px, rgba(40,48,75,.16) 13px 14px) 50% 16px / 76% 56px no-repeat,
+    var(--xat-qogoz);
+  box-shadow: 0 -2px 10px rgba(60,30,10,.18);
+  transition: transform .75s cubic-bezier(.2,.75,.25,1);
+}
+.old{
+  z-index: 3;
+  inset: 0;
+  border-radius: 6px;
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, var(--qogoz-soya), var(--qogoz) 38%, var(--qogoz) 62%, var(--qogoz-soya));
+}
+.old::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+  background: linear-gradient(180deg, var(--qogoz-och), var(--qogoz));
+}
+.yozuv{
+  z-index: 3;
+  left: 0; right: 0; bottom: 5.5%;
+  text-align: center;
+  font-family: var(--qol);
+  font-size: 2.1rem;
+  line-height: 1.1;
+  color: var(--siyoh);
+}
+.qopqoq{
+  z-index: 4;
+  left: 0; right: 0; top: 0; height: 58%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background:
+    linear-gradient(to top right, transparent 50%, rgba(112,80,32,.36) 50%, rgba(112,80,32,.12) calc(50% + 2px), transparent calc(50% + 8px)) left top / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent 50%, rgba(112,80,32,.36) 50%, rgba(112,80,32,.12) calc(50% + 2px), transparent calc(50% + 8px)) right top / 50% 100% no-repeat,
+    linear-gradient(180deg, var(--qogoz-soya), var(--qogoz-och));
+  transform-origin: 50% 0;
+  transform: perspective(900px) rotateX(0deg);
+  transition: transform .7s ease-in-out;
+}
+.qopqoq::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(6% 0, 94% 0, 50% 89%);
+  background-color: var(--anor-tosh);
+  background-image: var(--atlas, none);
+  background-size: 54px 84px;
+  opacity: 0;
+}
+.muhr{
+  z-index: 5;
+  left: 50%; top: 56%;
+  width: 22%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.yarim{
+  position: absolute;
+  inset: 0;
+  border-radius: 47% 53% 50% 50% / 52% 47% 53% 48%;
+  background:
+    var(--gul) center / 100% 100% no-repeat,
+    radial-gradient(circle, transparent 0 55%, rgba(50,5,12,.28) 56% 61%, rgba(255,210,200,.16) 62% 64%, transparent 65%),
+    radial-gradient(circle at 34% 28%, var(--anor-och), var(--anor) 46%, var(--anor-tosh) 100%);
+  box-shadow: 0 3px 8px rgba(60,10,15,.4);
+  transition: transform .5s ease-out, opacity .35s ease .18s;
+}
+.yarim.chap{ clip-path: polygon(-30% -30%, 52% -30%, 52% 0, 45% 28%, 57% 50%, 46% 73%, 53% 100%, 53% 130%, -30% 130%); }
+.yarim.ong{ clip-path: polygon(51.4% -30%, 130% -30%, 130% 130%, 52.4% 130%, 52.4% 100%, 45.4% 73%, 56.4% 50%, 44.4% 28%, 51.4% 0); }
+.konvert:not(:disabled) .muhr{ animation: nafas 2.8s ease-in-out infinite; }
+@keyframes nafas{ 50%{ transform: translate(-50%, -50%) scale(1.06); } }
+
+.konvert.yorildi .chap{ transform: translate(-30%, 12%) rotate(-18deg); opacity: 0; }
+.konvert.yorildi .ong{ transform: translate(30%, 16%) rotate(15deg); opacity: 0; }
+.konvert.ochildi .qopqoq{ transform: perspective(900px) rotateX(180deg); }
+.konvert.astar .qopqoq{ z-index: 1; }
+.konvert.astar .qopqoq::after{ opacity: 1; }
+.konvert.chiqdi .varaq{ transform: translateY(-40%); }
+.konvert.tez, .konvert.tez *, .konvert.tez *::after{ transition: none !important; }
+
+.ishora{
+  margin: 0;
+  font-size: .95rem;
+  letter-spacing: .04em;
+  transition: opacity .3s ease;
+}
+.muqova.yonmoqda .ishora{ opacity: 0; }
+
+/* --- ochilgan xat --- */
+.ochiq{
+  margin: auto;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.xat{
+  position: relative;
+  width: 100%;
+  padding: 28px 26px 30px;
+  border-radius: 4px;
+  background: var(--xat-qogoz);
+  color: var(--siyoh);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  box-shadow: 0 26px 60px rgba(2,5,16,.55), 0 0 90px rgba(255,200,120,.2);
+  overflow-wrap: break-word;
+}
+.xat:focus{ outline: none; }
+.xat p{ margin: 0 0 .95em; }
+.xat .sana{ text-align: right; font-size: .85rem; color: var(--siyoh-och); margin-bottom: 1.4em; }
+.xat .salom{ font-family: var(--qol); font-size: 2.1rem; line-height: 1.2; margin-bottom: .5em; }
+.xat .imzo{ font-family: var(--qol); font-size: 1.75rem; line-height: 1.2; text-align: right; color: var(--anor); margin: 1.2em 0 0; }
+.ochiq.korinish .xat{ animation: kirish .7s cubic-bezier(.2,.75,.25,1) both; }
+.ochiq.korinish .xat p{ animation: satr .8s ease both; animation-delay: calc(.35s + var(--i, 0) * .45s); }
+.ochiq.korinish .yopish{ animation: satr .8s ease 3.4s both; }
+@keyframes kirish{ from{ opacity: 0; transform: translateY(34px) scale(.97); } }
+@keyframes satr{ from{ opacity: 0; transform: translateY(6px); } }
+
+.yopish{
+  font: 500 .9rem var(--matn);
+  color: var(--tun-matn);
+  background: transparent;
+  border: 1px solid rgba(183,194,230,.38);
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+.yopish:hover{ border-color: var(--tun-matn); }
+.yopish:focus-visible{ outline: 2px solid var(--nur); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="qor" aria-hidden="true"></canvas>
+
+<main class="sahna" id="sahna">
+
+  <section class="muqova" id="muqova">
+    <div class="orin">
+      <div class="shula" aria-hidden="true"></div>
+      <button type="button" class="konvert" id="konvert" aria-label="Muhrni bosib, xatni ochish">
+        <span class="orqa" aria-hidden="true"></span>
+        <span class="qopqoq" aria-hidden="true"></span>
+        <span class="varaq" aria-hidden="true"></span>
+        <span class="old" aria-hidden="true"></span>
+        <!-- Konvert ustidagi yozuv -->
+        <span class="yozuv">Senga</span>
+        <span class="muhr" aria-hidden="true"><span class="yarim chap"></span><span class="yarim ong"></span></span>
+      </button>
+    </div>
+    <p class="ishora">Muhrni bos</p>
+  </section>
+
+  <div class="ochiq" id="ochiq">
+    <!-- ====== XAT MATNI: shu yerdagi so'zlarni o'zgartirsangiz bo'ladi ====== -->
+    <article class="xat" id="xat" tabindex="-1">
+      <p class="sana">Dekabr, 2026</p>
+      <p>Buni ko‘rishingni bilaman. 2 oydan buyon bloklab kuzatasan, bu meni juda baxtli qiladi. Sendan boshqa hech kimga ko‘rinmaydi, bularni o‘zing ham bilsang kerak. Aka ilovasidagi ko‘rinmaslik rejimi deyarli ishlamaydi, qora fonga qo‘yilgan istoriya uchun umuman ishlamaydi.</p>
+      <p>Avvallari hech qachon bunday qilmaganman: kim uchundir veb-sayt yaratmaganman, kimningdir ko‘rishi uchun istoriya qo‘yib, ko‘rishini kutib turmaganman. Lekin senga kelganda bu o‘zgardi.</p>
+      <p>Har bir yozgan so‘zingni men uchun deb o‘yladim. 29-noyabrda ertalab yozganingni ham, balki hatto o‘ylagandirman, bilmadim.</p>
+      <p>Menga yoqasan, seni sevaman, bu hech narsani o‘zgartirmaydi.</p>
+      <p>Sendan bir narsa so‘rayman: «Umuman qiziq emassan», yozganlarimning senga hech qanaqa aloqasi yo‘q deb ayt, faqat javobsiz qoldirma, ayt.</p>
+      <p>Vaqtingni olganim uchun uzr.</p>
+    </article>
+    <!-- ====== XAT MATNI TUGADI ====== -->
+    <button type="button" class="yopish" id="yopish">Xatni yopish</button>
+  </div>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var muqova  = document.getElementById("muqova");
+  var konvert = document.getElementById("konvert");
+  var ochiq   = document.getElementById("ochiq");
+  var xat     = document.getElementById("xat");
+  var yopish  = document.getElementById("yopish");
+  var tinch   = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var taymerlar = [];
+
+  // JavaScript ishlamasa, xat shunchaki ko'rinib turadi.
+  ochiq.hidden = true;
+
+  xat.querySelectorAll("p").forEach(function(p, i){ p.style.setProperty("--i", i); });
+
+  function keyin(ms, ish){ taymerlar.push(setTimeout(ish, ms)); }
+
+  function xatniKorsat(){
+    muqova.hidden = true;
+    ochiq.hidden = false;
+    ochiq.classList.add("korinish");
+    xat.focus({ preventScroll: true });
+  }
+
+  konvert.addEventListener("click", function(){
+    if (konvert.disabled) return;
+    konvert.disabled = true;
+    if (tinch) { xatniKorsat(); return; }
+    konvert.classList.add("yorildi");
+    muqova.classList.add("yonmoqda");
+    keyin(380,  function(){ konvert.classList.add("ochildi"); });
+    keyin(730,  function(){ konvert.classList.add("astar"); });
+    keyin(1100, function(){ konvert.classList.add("chiqdi"); });
+    keyin(2300, function(){ muqova.classList.add("ketmoqda"); });
+    keyin(2750, xatniKorsat);
+  });
+
+  yopish.addEventListener("click", function(){
+    taymerlar.forEach(clearTimeout);
+    taymerlar = [];
+    ochiq.hidden = true;
+    ochiq.classList.remove("korinish");
+    konvert.classList.add("tez");
+    konvert.classList.remove("yorildi", "ochildi", "astar", "chiqdi");
+    muqova.classList.remove("yonmoqda", "ketmoqda");
+    muqova.hidden = false;
+    void konvert.offsetWidth;
+    konvert.classList.remove("tez");
+    konvert.disabled = false;
+    konvert.focus({ preventScroll: true });
+  });
+
+  // Konvert ichidagi atlas naqshi (chetlari "to'zg'igan" ikat uslubida)
+  (function atlas(){
+    var w = 72, h = 112, k = 2;
+    var c = document.createElement("canvas");
+    c.width = w * k; c.height = h * k;
+    var g = c.getContext("2d");
+    if (!g) return;
+    g.scale(k, k);
+    g.fillStyle = "#7a2132";
+    g.fillRect(0, 0, w, h);
+    var urug = 11;
+    function tasodif(){ urug = (urug * 16807) % 2147483647; return urug / 2147483647; }
+    var shakllar = [
+      [0, 0, 24, 40, "#22356a"], [0, 0, 11, 20, "#d99c42"],
+      [36, 56, 30, 54, "#eadcbc"], [36, 56, 22, 40, "#d99c42"],
+      [36, 56, 13, 26, "#7a2132"], [36, 56, 5, 12, "#22356a"]
+    ];
+    for (var y = 0; y < h; y += 2) {
+      var surilish = (tasodif() - .5) * 7;
+      shakllar.forEach(function(s){
+        var dy = Math.abs(y + 1 - s[1]);
+        dy = Math.min(dy, h - dy);
+        if (dy >= s[3]) return;
+        var yarim = s[2] * (1 - dy / s[3]);
+        g.fillStyle = s[4];
+        [-w, 0, w].forEach(function(o){ g.fillRect(s[0] + o - yarim + surilish, y, yarim * 2, 2); });
+      });
+    }
+    document.documentElement.style.setProperty("--atlas", 'url("' + c.toDataURL() + '")');
+  })();
+
+  // Sekin yog'ayotgan qor
+  (function qorYogsin(){
+    var tuval = document.getElementById("qor");
+    var g = tuval.getContext("2d");
+    if (!g) return;
+    var W = 0, H = 0, zarralar = [], oldingi = 0;
+    function olcham(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var yangiEn = window.innerWidth !== W;
+      W = window.innerWidth; H = window.innerHeight;
+      tuval.width = W * dpr; tuval.height = H * dpr;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (yangiEn) {
+        var soni = Math.round(Math.min(80, W * H / 9000));
+        zarralar = [];
+        for (var i = 0; i < soni; i++) {
+          zarralar.push({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.7,
+                          v: 7 + Math.random() * 17, f: Math.random() * 6.28, a: .2 + Math.random() * .45 });
+        }
+      }
+      chiz(0, 0);
+    }
+    function chiz(dt, t){
+      g.clearRect(0, 0, W, H);
+      g.fillStyle = "#dfe7ff";
+      zarralar.forEach(function(z){
+        z.y += z.v * dt;
+        z.x += Math.sin(t * .6 + z.f) * 6 * dt;
+        if (z.y > H + 4) { z.y = -4; z.x = Math.random() * W; }
+        g.globalAlpha = z.a;
+        g.beginPath();
+        g.arc(z.x, z.y, z.r, 0, 6.2832);
+        g.fill();
+      });
+    }
+    function kadr(ms){
+      var dt = Math.min((ms - oldingi) / 1000, .05);
+      oldingi = ms;
+      chiz(dt, ms / 1000);
+      requestAnimationFrame(kadr);
+    }
+    window.addEventListener("resize", olcham);
+    olcham();
+    if (!tinch) requestAnimationFrame(kadr);
+  })();
+})();
+</script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
